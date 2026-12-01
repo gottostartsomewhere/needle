@@ -39,69 +39,86 @@
 <main>
   <section class="band band-article">
     <div class="article">
-      <p class="eyebrow">Report a problem</p>
+      <p class="eyebrow">Report or suggest</p>
       <h1>Have an issue<span class="red">?</span></h1>
-      <p>Let me know, and I'll fix it so you can keep enjoying Needle. It goes only when you press Send, and only what you write here, nothing about you or what you watch. I read every one.</p>
+      <p>Pick one, then tell me a little more. I read every one.</p>
       <form class="report" id="report">
-        <div class="cards cards-2 bye" id="kinds">
-          <a class="card card-link chosen" href="#" role="radio" aria-checked="true" data-kind="Something doesn't work"><h3>Something doesn't work</h3></a>
-          <a class="card card-link" href="#" role="radio" aria-checked="false" data-kind="It's slow"><h3>It's slow</h3></a>
-          <a class="card card-link" href="#" role="radio" aria-checked="false" data-kind="Something's missing"><h3>Something's missing</h3></a>
-          <a class="card card-link" href="#" role="radio" aria-checked="false" data-kind="An idea"><h3>An idea</h3></a>
-          <a class="card card-link" href="#" role="radio" aria-checked="false" data-kind="Something else"><h3>Something else</h3></a>
+        <div class="cards cards-2 bye" id="kinds" role="radiogroup" aria-label="What it's about">
+          <button type="button" class="card card-link" role="radio" aria-checked="false" data-kind="Something doesn't work" data-ask="Which page, and what happened? A link to it helps." data-key="bug"><h3>Something doesn't work</h3></button>
+          <button type="button" class="card card-link" role="radio" aria-checked="false" data-kind="It's slow" data-ask="Where is it slow, and how slow? A link to the page helps." data-key="slow"><h3>It's slow</h3></button>
+          <button type="button" class="card card-link" role="radio" aria-checked="false" data-kind="Something's missing" data-ask="What did you expect to find?" data-key="missing"><h3>Something's missing</h3></button>
+          <button type="button" class="card card-link" role="radio" aria-checked="false" data-kind="An idea" data-ask="What would you like Needle to do?" data-key="idea"><h3>An idea</h3></button>
+          <button type="button" class="card card-link" role="radio" aria-checked="false" data-kind="Something else" data-ask="Go ahead" data-key="other"><h3>Something else</h3></button>
         </div>
-        <label for="text" class="report-label">What happened, and on which page? A link to it helps.</label>
-        <textarea id="text" rows="6" maxlength="1500" placeholder="On a channel's Videos tab, the panel showed no views…"></textarea>
-        <p><button class="btn-line btn-sm" type="submit">Send</button> <span class="mono small" id="empty" hidden>Write a few words first.</span></p>
+        <label for="text" class="report-label" id="label">Pick one above first.</label>
+        <textarea id="text" rows="5" maxlength="1500" placeholder="A few words is plenty" disabled></textarea>
+        <label for="email" class="report-label">Email, only if you'd like a reply (optional)</label>
+        <input id="email" type="email" maxlength="120" autocomplete="email" placeholder="you@example.com">
+        <p><button class="btn-line btn-sm" type="submit" id="send" disabled>Send</button></p>
+        <p class="mono small report-note">Only what you type here is sent: nothing about you, what you watch, or your Needle settings.</p>
       </form>
-      <p class="mono small" id="sent" style="margin-top:18px" hidden>Sent. Thank you, I'll look into it.</p>
+      <p class="mono small" id="sent" style="margin-top:18px" hidden></p>
     </div>
   </section>
 </main>
 <style>
   .bye .card.chosen { border-color: var(--red, #e5484d); box-shadow: 0 0 0 1px var(--red, #e5484d) inset; }
   .bye .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .report .bye { gap: 10px; }
-  .report .bye .card { min-height: 0; padding: 14px 18px; display: flex; align-items: center; }
+  .report .bye { gap: 10px; margin-top: 32px; }
+  .report .bye .card { width: 100%; min-height: 0; padding: 14px 18px; display: flex; align-items: center; text-align: left; font: inherit; cursor: pointer; }
   .report .bye .card h3 { margin: 0; font-size: 16px; }
   .report-label { display: block; color: var(--text); font-size: 15px; margin: 22px 0 10px; }
-  .report textarea { width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--card); color: var(--text); font: inherit; resize: vertical; }
-  .report textarea:focus { outline: none; border-color: var(--red, #e5484d); }
-  .report p { margin-top: 12px; }
+  .report textarea, .report input { width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--card); color: var(--text); font: inherit; }
+  .report textarea { resize: vertical; }
+  .report textarea:disabled { opacity: 0.5; cursor: not-allowed; }
+  .report textarea:focus, .report input:focus { outline: none; border-color: var(--red, #e5484d); }
+  .report button[type=submit]:disabled { opacity: 0.45; cursor: default; }
+  .report p { margin-top: 14px; }
+  .report .report-note { margin-top: 12px; }
 </style>
 <script>
 (function () {
-  var form = document.getElementById("report"), kinds = document.getElementById("kinds"), text = document.getElementById("text");
-  var kind = "Something doesn't work";
-  function pick(card) {
+  var form = document.getElementById("report"), kinds = document.getElementById("kinds"), text = document.getElementById("text"), send = document.getElementById("send");
+  var kind = "";
+  function pick(card, quiet) {
     for (var c of kinds.querySelectorAll("[data-kind]")) { c.classList.toggle("chosen", c === card); c.setAttribute("aria-checked", c === card ? "true" : "false"); }
     kind = card.getAttribute("data-kind");
+    document.getElementById("label").textContent = card.getAttribute("data-ask");
+    text.disabled = false;
+    send.disabled = false;
+    if (!quiet) text.focus();
   }
   kinds.addEventListener("click", function (e) {
     var card = e.target.closest("[data-kind]");
-    if (!card) return;
-    e.preventDefault();
-    pick(card);
+    if (card) pick(card);
   });
-  // From the panel: what broke, already written, under what you add.
+  var params = new URLSearchParams(location.search), topic = params.get("topic");
+  var start = topic && kinds.querySelector('[data-key="' + topic.replace(/[^a-z]/g, "") + '"]');
+  // From the panel: what broke, already written, under what you add, as "Something doesn't work".
   var m = location.hash.match(/^#r=(.*)$/);
   if (m) {
+    pick(kinds.querySelector('[data-key="bug"]'), true);
     try { text.value = "\n\n" + decodeURIComponent(m[1]).slice(0, 1200); } catch (x) {}
     history.replaceState(null, "", location.pathname);
     text.focus();
     text.setSelectionRange(0, 0);
+  } else if (start) {
+    pick(start);
   }
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var t = text.value.trim();
-    if (!t) { document.getElementById("empty").hidden = false; return; }
+    if (!kind || !t) { text.focus(); return; }
+    var email = document.getElementById("email").value.trim();
     var body = new URLSearchParams();
-    body.append("entry.1721068316", "[report, still installed: " + kind + "] " + t.slice(0, 1500));
+    body.append("entry.1721068316", "[report, still installed: " + kind + "] " + t.slice(0, 1500) + (email ? "\n\nReply to: " + email.slice(0, 120) : ""));
     var ok = false;
     try { ok = navigator.sendBeacon("https://docs.google.com/forms/d/e/1FAIpQLSc6ms97mbbSeMcz_FeuruCT252Zi9g7744ruHodOLFuo_oFmQ/formResponse", body); } catch (x) { ok = false; }
     if (!ok) { try { fetch("https://docs.google.com/forms/d/e/1FAIpQLSc6ms97mbbSeMcz_FeuruCT252Zi9g7744ruHodOLFuo_oFmQ/formResponse", { method: "POST", mode: "no-cors", body: body, keepalive: true }); } catch (x) {} }
     form.hidden = true;
-    document.getElementById("sent").hidden = false;
+    var sent = document.getElementById("sent");
+    sent.textContent = (kind === "An idea" ? "Sent. Thank you, this is how Needle decides what's next." : "Sent. Thank you, I'll look into it.") + (email ? " I'll reply to " + email + "." : "");
+    sent.hidden = false;
   });
 })();
 </script>
