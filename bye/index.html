@@ -57,7 +57,10 @@
       <form class="bye-more" id="more" hidden>
         <label for="moretext" id="morelabel">Anything to add? Optional, and only sent if you press Send.</label>
         <textarea id="moretext" rows="3" maxlength="1000" placeholder="What happened, or what would have kept you"></textarea>
+        <label for="moremail">Email, only if you'd like a reply (optional)</label>
+        <input id="moremail" type="email" maxlength="120" autocomplete="email" placeholder="you@example.com">
         <p><button class="btn-line btn-sm" type="submit">Send</button></p>
+        <p class="mono small bye-note">Only what you type here is sent: nothing about you, what you watched, or your Needle settings.</p>
       </form>
       <p class="mono small" id="sentmore" style="margin-top:14px" hidden>Sent. Thank you, this helps a lot.</p>
       <p class="mono small" style="margin-top:32px">Removed it by accident? <a href="https://chromewebstore.google.com/detail/needle-for-youtube-channe/magofcbhfhpfabphcldhodhgehhclokc">Add it back</a>.</p>
@@ -71,9 +74,12 @@
   .bye .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .bye-more { margin-top: 18px; }
   .bye-more label { display: block; color: var(--text); font-size: 15px; margin-bottom: 10px; }
-  .bye-more textarea { width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--card); color: var(--text); font: inherit; resize: vertical; }
-  .bye-more textarea:focus { outline: none; border-color: var(--red, #e5484d); }
+  .bye-more label[for=moremail] { margin-top: 18px; }
+  .bye-more textarea, .bye-more input { width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--card); color: var(--text); font: inherit; }
+  .bye-more textarea { resize: vertical; }
+  .bye-more textarea:focus, .bye-more input:focus { outline: none; border-color: var(--red, #e5484d); }
   .bye-more p { margin-top: 12px; }
+  .bye-more .bye-note { margin-top: 10px; }
 </style>
 <script>
 (function () {
@@ -107,16 +113,20 @@
       t.focus();
     }
   });
+  // An email on its own is enough to send: somebody who'd rather explain by email than in a box.
   more.addEventListener("submit", function (e) {
     e.preventDefault();
     var text = document.getElementById("moretext").value.trim();
-    if (!text || sentMore) return;
+    var email = document.getElementById("moremail").value.trim();
+    if ((!text && !email) || sentMore) return;
     sentMore = true;
     var body = new URLSearchParams();
-    body.append("entry.1721068316", "[" + reason + "] " + text.slice(0, 1000));
+    body.append("entry.1721068316", "[" + reason + "] " + (text ? text.slice(0, 1000) : "(no comment)") + (email ? "\n\nReply to: " + email.slice(0, 120) : ""));
     send(body);
     more.hidden = true;
-    document.getElementById("sentmore").hidden = false;
+    var done = document.getElementById("sentmore");
+    if (email) done.textContent = "Sent. Thank you, I'll write to " + email + ".";
+    done.hidden = false;
   });
 })();
 </script>
