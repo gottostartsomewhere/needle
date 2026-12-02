@@ -40,14 +40,13 @@
   <section class="band band-article">
     <div class="article">
       <p class="eyebrow">Report or suggest</p>
-      <h1>Have an issue<span class="red">?</span></h1>
-      <p>Pick one, then tell me a little more. I read every one.</p>
+      <h1 id="rh">Have an issue<span class="red">?</span></h1>
+      <p id="rp">Pick one, then tell me a little more. I read every one.</p>
       <form class="report" id="report">
         <div class="cards cards-2 bye" id="kinds" role="radiogroup" aria-label="What it's about">
           <button type="button" class="card card-link" role="radio" aria-checked="false" data-kind="Something doesn't work" data-ask="Which page, and what happened? A link to it helps." data-key="bug"><h3>Something doesn't work</h3></button>
           <button type="button" class="card card-link" role="radio" aria-checked="false" data-kind="It's slow" data-ask="Where is it slow, and how slow? A link to the page helps." data-key="slow"><h3>It's slow</h3></button>
-          <button type="button" class="card card-link" role="radio" aria-checked="false" data-kind="Something's missing" data-ask="What did you expect to find?" data-key="missing"><h3>Something's missing</h3></button>
-          <button type="button" class="card card-link" role="radio" aria-checked="false" data-kind="An idea" data-ask="What would you like Needle to do?" data-key="idea"><h3>An idea</h3></button>
+          <button type="button" class="card card-link" role="radio" aria-checked="false" data-kind="Request a feature" data-ask="What should Needle do, and when would you use it?" data-key="feature"><h3>Request a feature</h3></button>
           <button type="button" class="card card-link" role="radio" aria-checked="false" data-kind="Something else" data-ask="Go ahead" data-key="other"><h3>Something else</h3></button>
         </div>
         <label for="text" class="report-label" id="label">Pick one above first.</label>
@@ -103,6 +102,12 @@
     text.focus();
     text.setSelectionRange(0, 0);
   } else if (start) {
+    if (topic === "feature") {
+      document.getElementById("rh").firstChild.textContent = "Request a feature";
+      document.getElementById("rh").lastChild.textContent = ".";
+      document.getElementById("rp").textContent = "What's missing, or could be easier? I read every one, and requests decide what gets built next.";
+      document.title = "Request a feature";
+    }
     pick(start);
   }
   form.addEventListener("submit", function (e) {
@@ -117,7 +122,7 @@
     if (!ok) { try { fetch("https://docs.google.com/forms/d/e/1FAIpQLSc6ms97mbbSeMcz_FeuruCT252Zi9g7744ruHodOLFuo_oFmQ/formResponse", { method: "POST", mode: "no-cors", body: body, keepalive: true }); } catch (x) {} }
     form.hidden = true;
     var sent = document.getElementById("sent");
-    sent.textContent = (kind === "An idea" ? "Sent. Thank you, this is how Needle decides what's next." : "Sent. Thank you, I'll look into it.") + (email ? " I'll reply to " + email + "." : "");
+    sent.textContent = (kind === "Request a feature" ? "Sent. Thank you, this is how Needle decides what's next." : "Sent. Thank you, I'll look into it.") + (email ? " I'll reply to " + email + "." : "");
     sent.hidden = false;
   });
 })();
