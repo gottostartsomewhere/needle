@@ -64,5 +64,14 @@
   </div>
   <p class="foot-note">Not affiliated with YouTube or Google.</p>
 </footer>
+<script>
+document.querySelectorAll("[data-send]").forEach(function (b) {
+  if (!navigator.share) return;
+  b.addEventListener("click", function (e) {
+    e.preventDefault();
+    navigator.share({ title: "Needle for YouTube", text: "Open this on your computer to add Needle to Chrome.", url: "https://chromewebstore.google.com/detail/needle-for-youtube-channe/magofcbhfhpfabphcldhodhgehhclokc" }).catch(function () {});
+  });
+});
+</script>
 </body>
 </html>

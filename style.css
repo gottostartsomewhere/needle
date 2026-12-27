@@ -39,9 +39,9 @@ h3 { font-size: 22px; letter-spacing: -0.02em; line-height: 1.2; }
 kbd { font: 500 0.8em var(--mono); padding: 1px 6px; border: 1px solid var(--line-2); border-bottom-width: 2px; border-radius: 5px; background: var(--card); color: var(--text); }
 code.op { font: 500 0.84em var(--mono); color: #ff7a7e; background: var(--chip); padding: 2px 8px; border-radius: 6px; white-space: nowrap; }
 
-/* eyebrows: "01 · THE GAP" */
+/* eyebrows: "01", a short line, "THE GAP" */
 .eyebrow { font: 500 12px var(--mono); letter-spacing: 0.3em; text-transform: uppercase; color: var(--red); margin: 0 0 18px; display: flex; align-items: center; gap: 12px; }
-.eyebrow i { font-style: normal; opacity: 0.7; }
+.eyebrow i { width: 18px; height: 1px; background: currentColor; opacity: 0.6; flex: none; }
 .eyebrow-grey { color: var(--dim); font-size: 11px; margin-bottom: 10px; }
 
 /* buttons */
@@ -54,6 +54,13 @@ code.op { font: 500 0.84em var(--mono); color: #ff7a7e; background: var(--chip);
 .btn-red-line:hover { border-color: var(--red); }
 .btn-sm { height: 38px; padding: 0 16px; font-size: 11px; }
 .btn-wide { width: 100%; }
+/* a phone or tablet can't add an extension: there the buttons send the link to a computer */
+.on-phone { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .on-computer { display: none; }
+  a.on-phone { display: inline-flex; }
+  span.on-phone { display: inline; }
+}
 .arr { flex: none; }
 .new { position: absolute; top: -9px; right: 34px; background: var(--red); color: #fff; font: 700 9px/16px var(--mono); letter-spacing: 0.15em; padding: 0 6px; border-radius: 4px; }
 
