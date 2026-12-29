@@ -10,6 +10,7 @@ a Chrome extension that searches the parts of YouTube that have no search box.
 - [How to find a YouTube video you watched long ago](https://gottostartsomewhere.github.io/needle/find-youtube-video-you-watched/)
 - [How to export your YouTube watch history (CSV, Excel, JSON)](https://gottostartsomewhere.github.io/needle/export-youtube-watch-history/)
 - [How to sort YouTube search by upload date again](https://gottostartsomewhere.github.io/needle/sort-youtube-search-by-upload-date/)
+- [Sort YouTube Shorts by views or date](https://gottostartsomewhere.github.io/needle/sort-youtube-shorts/)
 - [How to see the exact upload date and time of a YouTube video](https://gottostartsomewhere.github.io/needle/youtube-exact-upload-date/)
 - [How to search your YouTube Watch Later list](https://gottostartsomewhere.github.io/needle/search-watch-later/)
 - [YouTube Watch Later button missing? How to get it back](https://gottostartsomewhere.github.io/needle/youtube-watch-later-button/)

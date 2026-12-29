@@ -59,7 +59,7 @@
 (function () {
   var h = new URLSearchParams(location.hash.slice(1));
   var k = h.get("k") || "", p = h.get("p") || "", q = (h.get("q") || "").slice(0, 600), n = (h.get("n") || "").slice(0, 80);
-  var ok = /^\/(@[^\/?#\s]+\/videos|channel\/UC[\w-]{22}\/videos|c\/[^\/?#\s]+\/videos|user\/[^\/?#\s]+\/videos|playlist\?list=[\w-]+|results\?search_query=[^#\s]*|feed\/(history|subscriptions))$/.test(p);
+  var ok = /^\/(@[^\/?#\s]+\/(?:videos|shorts|streams)|channel\/UC[\w-]{22}\/(?:videos|shorts|streams)|c\/[^\/?#\s]+\/(?:videos|shorts|streams)|user\/[^\/?#\s]+\/(?:videos|shorts|streams)|playlist\?list=[\w-]+|results\?search_query=[^#\s]*|feed\/(history|subscriptions))$/.test(p);
   var $ = function (id) { return document.getElementById(id); };
   if (!ok) {
     $("fh").innerHTML = "This link is broken<span class=\"red\">.</span>";
@@ -69,7 +69,7 @@
   }
   var search = (p.match(/search_query=([^&]*)/) || [])[1];
   var src = {
-    channel: "Videos from " + (n || decodeURIComponent(p.split("/")[1] || "a channel")),
+    channel: (/\/shorts$/.test(p) ? "Shorts from " : /\/streams$/.test(p) ? "Live streams from " : "Videos from ") + (n || decodeURIComponent(p.split("/")[1] || "a channel")),
     list: n ? "The playlist \u201c" + n + "\u201d" : "A YouTube playlist",
     search: "YouTube results for \u201c" + decodeURIComponent((search || "").replace(/\+/g, " ")) + "\u201d",
     wl: "Your own Watch Later", liked: "Your own Liked videos", history: "Your own watch history", subs: "Your own subscriptions"
