@@ -167,11 +167,19 @@ code.op { font: 500 0.84em var(--mono); color: #ff7a7e; background: var(--chip);
 .video video { width: 100%; }
 
 /* 06 in action */
-.shot { position: relative; display: block; border: 1px solid var(--line-2); border-radius: 10px; overflow: hidden; background: #181818; aspect-ratio: 4 / 3; }
-.shot img { width: 100%; height: 100%; object-fit: cover; object-position: left top; transition: transform 0.4s ease; }
-.shot:hover img { transform: scale(1.03); }
-.shot::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.75) 22%, rgba(0, 0, 0, 0) 55%); }
-.shot span { position: absolute; left: 16px; bottom: 14px; z-index: 1; font: 700 11px var(--mono); letter-spacing: 0.25em; text-transform: uppercase; color: #fff; }
+.shows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 48px; }
+.show { display: block; border: 1px solid var(--line-2); border-radius: 12px; overflow: hidden; background: #000; aspect-ratio: 8 / 5; }
+.show:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+.show img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.show:hover { border-color: rgba(229, 72, 77, 0.55); }
+
+/* 07 guides */
+.guide-list { columns: 3; column-gap: 36px; margin-top: 48px; }
+.guide-group { break-inside: avoid; padding-bottom: 36px; }
+.guide-group .eyebrow { margin: 0 0 8px; }
+.guide-group ul { list-style: none; margin: 0; padding: 0; }
+.guide-group a { display: block; padding: 6px 0; color: var(--text); font-size: 16px; line-height: 1.4; text-decoration: none; }
+.guide-group a:hover { color: var(--red); }
 
 /* closer */
 .band-close { padding: 140px 0; }
@@ -228,6 +236,7 @@ figcaption { font: 13px/1.6 var(--mono); color: var(--dim); margin-top: 12px; }
   .needle { right: -24px; }
   .how { grid-template-columns: 1fr; }
   .cards-3 { grid-template-columns: 1fr; }
+  .guide-list { columns: 2; }
   .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .strip div:nth-child(3) { border-left: 0; }
   .strip div:nth-child(n + 3) { border-top: 1px solid var(--line-2); }
@@ -245,6 +254,9 @@ figcaption { font: 13px/1.6 var(--mono); color: var(--dim); margin-top: 12px; }
   .gap .num { font-size: 34px; margin-bottom: 10px; }
   .gap h3 { font-size: 23px; }
   .cards-2 { grid-template-columns: 1fr; }
+  .shows { grid-template-columns: 1fr; }
+  .guide-list { columns: 1; }
+  .guide-group a { padding: 9px 0; }
   .big-n { font-size: 140px; }
   .big-l { font-size: 40px; }
   .needle { width: 150px; height: 150px; top: -88px; right: -8px; }
