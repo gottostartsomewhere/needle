@@ -180,6 +180,8 @@ code.op { font: 500 0.84em var(--mono); color: #ff7a7e; background: var(--chip);
 .guide-group ul { list-style: none; margin: 0; padding: 0; }
 .guide-group a { display: block; padding: 6px 0; color: var(--text); font-size: 16px; line-height: 1.4; text-decoration: none; }
 .guide-group a:hover { color: var(--red); }
+.new-guides { margin-top: 44px; padding-bottom: 0; }
+.new-guides ul { display: flex; flex-wrap: wrap; gap: 0 32px; }
 
 /* closer */
 .band-close { padding: 140px 0; }
